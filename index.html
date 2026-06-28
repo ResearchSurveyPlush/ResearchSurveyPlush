@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSP - Research Survey Plush Co., Ltd. | บริการวิจัยตลาดและข้อมูลเชิงกลยุทธ์สำหรับยุค AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#00E5FF',
+                            secondary: '#4F46E5',
+                            accent: '#7C3AED',
+                            highlight: '#00FFC6',
+                            bg: '#050816',
+                            surface: '#0B1120',
+                            card: 'rgba(255, 255, 255, 0.03)',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            textSec: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out infinite 2s',
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    brand: {
+                        primary: '#0B1F3A',      // เฉดสีหลัก (Navy Blue) มั่นคงและสุขุม
+                        secondary: '#1F5EFF',    // เฉดสีรอง (Royal Blue) สำหรับจุดเน้น
+                        accent: '#00C8FF',       // เฉดสีไฮไลต์ (Cyan) สำหรับเพิ่มมิติเบา ๆ
+                        bg: '#F8F9FA',           // รักษาโทนพื้นหลัง Dark Blue ไว้ตามสั่ง
+                        surface: '#112240',      // สีพื้นผิวของการ์ดและส่วนประกอบย่อย
+                        card: 'rgba(255, 255, 255, 0.02)',
+                        border: 'rgba(255, 255, 255, 0.08)',
+                        textSec: '#94A3B8'
+                    }
+                },
+                fontFamily: {
+                    sans: ['Sarabun', 'Inter', 'sans-serif'], // เปลี่ยนเป็นฟอนต์ Corporate Sans-serif
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    body {
+        font-family: 'Sarabun', 'Inter', sans-serif;
+        background-color: #030712; /* เปลี่ยนพื้นหลังเป็นสีกรมท่าเข้ม */
+        color: #ffffff;
+        overflow-x: hidden;
+        letter-spacing: 0.01em;
+    }
+    
+    /* ปรับแต่งแถบ Scrollbar ให้เรียบหรูสไตล์สากล */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0B1F3A; }
+    ::-webkit-scrollbar-thumb { background: #1F5EFF; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00C8FF; }
+
+    /* ปรับ Glassmorphism ให้ดูนิ่ง สงบ ไม่แฟนตาซี */
+    .glass-panel {
+        background: rgba(11, 31, 58, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease-in-out;
+    }
+    .glass-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(0, 200, 255, 0.3); /* ขอบ Cyan บางๆ */
+        box-shadow: 0 10px 30px rgba(11, 31, 58, 0.5); /* เปลี่ยนเงาจากเรืองแสงเป็นเงามิติปกติ */
+        transform: translateY(-4px);
+    }
+
+    /* [คำสั่งลบเอฟเฟกต์เรืองแสง 70%] ยกเลิกเงาฟุ้งนีออนรอบข้อความและขอบทั้งหมด */
+    .neon-text-glow { text-shadow: none !important; }
+    .neon-border-glow { box-shadow: none !important; }
+    
+    /* [คำสั่งถอดสไตล์เว็บเกมส์] ยกเลิกตาราง Cyber Grid เพื่อให้หน้าเว็บดูคลีนสะอาดตา */
+    .cyber-grid { background-image: none !important; }
+
+    /* ปรับแอนิเมชันให้เคลื่อนไหวสมูทนุ่มนวลแบบพรีเมียม */
+    .reveal-element {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-element.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body class="cyber-grid selection:bg-brand-primary selection:text-black antialiased">
+
+    <div id="loading-screen" class="fixed inset-0 z-[9999] bg-brand-bg flex flex-col justify-center items-center transition-opacity duration-700">
+        <div class="relative flex flex-col items-center">
+            <div class="absolute w-32 h-32 bg-brand-primary/20 rounded-full blur-2xl animate-pulse"></div>
+            <div class="text-6xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-highlight to-brand-secondary neon-text-glow py-2">
+                RSP
+            </div>
+            <div class="mt-6 w-48 h-[2px] bg-white/10 rounded-full overflow-hidden relative">
+                <div id="loading-bar" class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-brand-primary to-brand-highlight transition-all duration-300 ease-out"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cursor-glow" class="pointer-events-none fixed -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-primary/5 rounded-full blur-[120px] z-30 transition-opacity duration-500 opacity-0 hidden lg:block"></div>
+
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[10%] left-[5%] w-[400px] h-[400px] rounded-full bg-brand-primary/10 blur-[130px] animate-aurora-1"></div>
+        <div class="absolute top-[40%] right-[5%] w-[500px] h-[500px] rounded-full bg-brand-accent/10 blur-[150px] animate-aurora-2"></div>
+        <div class="absolute bottom-[20%] left-[15%] w-[450px] h-[450px] rounded-full bg-brand-secondary/10 blur-[130px] animate-aurora-3"></div>
+    </div>
+
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 bg-[#0B1F3A]/90 backdrop-blur-md border-b border-white/10 py-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        
+        <a href="#" class="flex items-center space-x-2.5">
+            <span class="text-2xl font-black tracking-wider text-white">RSP</span>
+            <span class="text-[10px] text-[#00C8FF] tracking-widest uppercase font-bold border-l border-white/20 pl-2.5 hidden sm:inline">RESEARCH SURVEY PLUSH</span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-2">
+            <a href="#about" class="nav-link px-4 py-2 text-sm font-semibold text-white/90 border border-transparent hover:text-[#00C8FF] transition-all duration-200 rounded-xl">รู้จักเรา</a>
+            <a href="#services" class="nav-link px-4 py-2 text-sm font-semibold text-white/90 border border-transparent hover:text-[#00C8FF] transition-all duration-200 rounded-xl">บริการของเรา</a>
+            <a href="#process" class="nav-link px-4 py-2 text-sm font-semibold text-white/90 border border-transparent hover:text-[#00C8FF] transition-all duration-200 rounded-xl">กระบวนการทำงาน</a>
+            <a href="#portfolio" class="nav-link px-4 py-2 text-sm font-semibold text-white/90 border border-transparent hover:text-[#00C8FF] transition-all duration-200 rounded-xl">ลูกค้าและความสำเร็จ</a>
+            <a href="#contact" class="nav-link px-4 py-2 text-sm font-semibold text-white/90 border border-transparent hover:text-[#00C8FF] transition-all duration-200 rounded-xl">ติดต่อเรา</a>
+        </div>
+
+        <div class="hidden md:block">
+            <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#1F5EFF] hover:bg-[#1F5EFF]/90 rounded-lg transition-all duration-200 shadow-md shadow-blue-900/30">
+                เริ่มโครงการกับเรา
+            </a>
+        </div>
+
+        <button id="menu-btn" class="md:hidden p-2 text-white hover:text-[#00C8FF] focus:outline-none transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+   <header class="relative min-h-screen pt-32 flex items-center justify-center overflow-hidden z-10 px-6">
+    
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+        
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-widest text-[#00C8FF] reveal-element active">
+            Reliable • Cooperative • Polite
+        </div>
+
+<h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-8 sm:mb-10 reveal-element active flex flex-col gap-4 md:gap-6 leading-[1.2]">
+    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300">
+        INNOVATIVE INSIGHTS FOR THE ENTERPRISE
+    </span>
+    
+    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00C8FF] font-bold py-3 leading-normal">
+        ส่องสว่างเส้นทางธุรกิจด้วยข้อมูลวิจัยและอินไซต์ที่เฉียบคม
+    </span>
+</h1>
+
+        <p class="text-base md:text-lg text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-normal reveal-element active" style="transition-delay: 200ms;">
+            เปลี่ยนตัวเลขที่ซับซ้อนให้กลายเป็นข้อได้เปรียบทางการแข่งขัน ด้วยเครือข่ายทีมวิจัยภาคสนามกว่า 77 ทีมทั่วประเทศ และประสบการณ์วิเคราะห์ข้อมูลเชิงลึกมานานกว่าทศวรรษเพื่อตอบโจทย์องค์กรชั้นนำระดับประเทศ
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal-element active" style="transition-delay: 400ms;">
+            
+            <a href="#contact" class="group px-8 py-4 w-full sm:w-auto text-base font-bold text-white rounded-xl bg-[#1F5EFF] hover:bg-[#1F5EFF]/90 transition-all duration-200 shadow-lg shadow-blue-900/40 flex items-center justify-center gap-2">
+                รับคำปรึกษาและออกแบบโครงการฟรี
+                <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+                </svg>
+            </a>
+
+            <a href="#portfolio" class="group px-8 py-4 w-full sm:w-auto text-base font-bold text-white rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white/30 flex items-center justify-center gap-2">
+                ดูโครงการที่เราเคยร่วมงาน
+                <svg class="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#0B1F3A] to-transparent pointer-events-none"></div>
+</header>
+
+<section class="py-16 relative z-10 px-6 max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        
+        <div class="glass-card rounded-2xl p-6 md:p-8 text-center relative group overflow-hidden reveal-element">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-brand-primary/10 rounded-full blur-xl transition-all duration-500 group-hover:bg-brand-primary/20"></div>
+            <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00E5FF] to-brand-primary mb-3 font-mono neon-text-glow py-3">
+                <span class="counter" data-target="11">0</span>+ ปี
+            </div>
+            <div class="text-xs md:text-sm text-brand-textSec font-medium tracking-wide">ประสบการณ์ในวงการวิจัย</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 md:p-8 text-center relative group overflow-hidden reveal-element" style="transition-delay: 100ms;">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-brand-primary/10 rounded-full blur-xl transition-all duration-500 group-hover:bg-brand-primary/20"></div>
+            <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00E5FF] to-brand-primary mb-3 font-mono neon-text-glow py-3">
+                <span class="counter" data-target="77">0</span> ทีม
+            </div>
+            <div class="text-xs md:text-sm text-brand-textSec font-medium tracking-wide">เครือข่ายทั่วประเทศและระดับสากล</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 md:p-8 text-center relative group overflow-hidden reveal-element" style="transition-delay: 200ms;">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-brand-primary/10 rounded-full blur-xl transition-all duration-500 group-hover:bg-brand-primary/20"></div>
+            <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00E5FF] to-brand-primary mb-3 font-mono neon-text-glow py-3">
+                <span class="counter" data-target="4.5">0</span>M+
+            </div>
+            <div class="text-xs md:text-sm text-brand-textSec font-medium tracking-wide">การลงทุนโครงสร้างพื้นฐานวิจัย</div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 md:p-8 text-center relative group overflow-hidden reveal-element" style="transition-delay: 300ms;">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-brand-primary/10 rounded-full blur-xl transition-all duration-500 group-hover:bg-brand-primary/20"></div>
+            <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00E5FF] to-brand-primary mb-3 font-mono neon-text-glow py-3">
+                <span class="counter" data-target="100">0</span>%
+            </div>
+            <div class="text-xs md:text-sm text-brand-textSec font-medium tracking-wide">ความแม่นยำและการรักษาความลับ</div>
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="py-24 relative z-10 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs font-bold text-white uppercase tracking-widest mb-3 reveal-element">ABOUT RSP</h2>
+            <h3 class="text-3xl md:text-4xl font-extrabold tracking-normal reveal-element flex flex-col gap-1 md:gap-2">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400 py-1">
+                    เปลี่ยนความท้าทายในตลาดให้กลายเป็นโอกาส
+                </span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400 py-2 md:py-3 leading-normal">
+                    การเติบโตที่มั่นคง
+                </span>
+            </h3>
+            <div class="w-16 h-[2px] bg-gradient-to-r from-brand-primary to-transparent mx-auto mt-5 reveal-element"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-start mb-20">
+            
+            <div class="space-y-6 reveal-element">
+                <div class="glass-card rounded-3xl p-8 border border-white/10 relative overflow-hidden backdrop-blur-2xl">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-brand-primary to-brand-secondary"></div>
+                    <h3 class="text-xl font-bold mb-4 text-white">วิสัยทัศน์และพันธกิจองค์กร</h3>
+                    <p class="text-[#00C8FF] font-semibold mb-4 text-sm tracking-wide">"INNOVATIVE INSIGHTS FOR THE AI ERA (2025)"</p>
+                    
+                    <p class="text-white/90 text-base leading-relaxed font-light mb-6">
+                        ตลอดเวลากว่า 11 ปีบนเส้นทางวิจัยและวิเคราะห์ข้อมูล Research Survey Plush Co., Ltd. (RSP) ได้เป็นผู้อยู่เบื้องหลังการตัดสินใจเชิงกลยุทธ์ของแบรนด์และองค์กรชั้นนำมากมายทั้งในภาครัฐและเอกชน
+                    </p>
+                    
+                    <p class="text-white/90 text-base leading-relaxed font-light">
+                        <strong class="text-brand-highlight">พันธกิจหลัก:</strong> เรามุ่งเน้นการปฏิรูปโครงสร้างข้อมูลอย่างต่อเนื่อง ปัจจุบันบริษัทได้เริ่มก้าวผ่านไปสู่ "ยุคแห่งเทคโนโลยี AI" เพื่อเพิ่มประสิทธิภาพการจัดกระบวนการทำงาน การตรวจสอบข้อมูล และการวิเคราะห์กลุ่มเป้าหมายเชิงลึกอย่างเป็นระบบ โดยคำนึงถึงความถูกต้องสูงสุดเป็นอันดับแรก
+                    </p>
+                </div>
+            </div>
+
+<div class="relative group reveal-element" style="transition-delay: 200ms;">
+    <div class="relative glass-panel rounded-3xl p-8 border border-white/10 space-y-8">
+        <h3 class="text-2xl font-bold text-white py-1">
+            <span class="text-white bg-clip-text bg-gradient-to-r from-amber-400 to-white">จุดเด่นและค่านิยมหลักของบริการ</span> (Core Values)
+        </h3>
+        
+        <div class="space-y-6">
+            <div class="flex gap-4 group/item">
+                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">Customized Solutions</h4>
+                    <p class="text-sm text-white/80 font-light leading-relaxed">เราไม่ออกแบบงานวิจัยในลักษณะแบบเหมารวม (No One-Size-Fits-All Approach) แต่ปรับปรุงและออกแบบสถาปัตยกรรมการสำรวจทุกขั้นตอนให้ตอบโจทย์ตรงตามเป้าหมายของธุรกิจลูกค้าโดยเฉพาะ</p>
+                </div>
+            </div>
+
+            <div class="flex gap-4 group/item">
+                <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">Data Integrity</h4>
+                    <p class="text-sm text-white/80 font-light leading-relaxed">ชุดข้อมูลภาคสนามทุกชุดจากทั้ง 77 ทีมจะต้องผ่านระบบคัดกรอง ยืนยันพิกัดภูมิศาสตร์ (Geofencing GPS Verification) และการสอบทานความแม่นยำทางสถิติอย่างเข้มงวดและสม่ำเสมอ</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="reveal-element pt-16 border-t border-white/5 w-full lg:col-span-2">
+    
+    <div class="text-center max-w-3xl mx-auto mb-12">
+        <h3 class="text-xl font-bold mb-4 text-white tracking-wide">เครือข่ายเก็บข้อมูลที่ครอบคลุมที่สุด</h3>
+        <p class="text-base text-slate-400 leading-relaxed font-light reveal-element">
+            ด้วยทีมงาน 77 ทีมกระจายตัวอยู่ทุกภูมิภาคของไทยและกลุ่มประเทศเพื่อนบ้าน 
+            <br class="hidden md:inline"> ทำให้งานวิจัยภาคสนาม (Fieldwork Survey) ดำเนินการได้อย่างรวดเร็วและลึกซึ้งในทุกมิติสังคม
+        </p>
+    </div>
+    
+    <div class="flex flex-wrap justify-center gap-4 relative max-w-5xl mx-auto">
+        
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center relative backdrop-blur-md w-[calc(50%-8px)] sm:w-44 flex-shrink-0">
+            <div class="text-xs font-bold text-slate-400 mb-1">ปี 2003</div>
+            <div class="text-2xl font-bold text-white">18 ทีม</div>
+            <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 text-cyan-400 opacity-20 hidden sm:block pointer-events-none">➔</div>
+        </div>
+        
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center relative backdrop-blur-md w-[calc(50%-8px)] sm:w-44 flex-shrink-0">
+            <div class="text-xs font-bold text-slate-400 mb-1">ปี 2008</div>
+            <div class="text-2xl font-bold text-white">26 ทีม</div>
+            <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 text-cyan-400 opacity-20 hidden sm:block pointer-events-none">➔</div>
+        </div>
+        
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center relative backdrop-blur-md w-[calc(50%-8px)] sm:w-44 flex-shrink-0">
+            <div class="text-xs font-bold text-slate-400 mb-1">ปี 2013</div>
+            <div class="text-2xl font-bold text-white">23 ทีม</div>
+            <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 text-cyan-400 opacity-20 hidden sm:block pointer-events-none">➔</div>
+        </div>
+        
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center relative backdrop-blur-md w-[calc(50%-8px)] sm:w-44 flex-shrink-0">
+            <div class="text-xs font-bold text-slate-400 mb-1">ปี 2018</div>
+            <div class="text-2xl font-bold text-white">35 ทีม</div>
+            <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 text-cyan-400 opacity-20 hidden sm:block pointer-events-none">➔</div>
+        </div>
+        
+        <div class="glass-card p-5 rounded-xl border border-cyan-500/30 text-center bg-cyan-500/5 backdrop-blur-md w-full sm:w-44 flex-shrink-0">
+            <div class="text-xs font-bold text-cyan-400 mb-1">ปัจจุบัน</div>
+            <div class="text-2xl font-extrabold text-cyan-400">77 ทีม</div>
+        </div>
+
+    </div>
+</div>
+        </div>
+    </div>
+</section>
+
+    <section id="services" class="py-24 relative z-10 px-6 glass-panel border-y border-white/5 bg-slate-950/20">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-4 reveal-element">OUR SERVICES</h2>
+            
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight reveal-element">
+                บริการที่ตอบโจทย์ความท้าทายทุกมิติของธุรกิจ
+            </h2>
+            
+            <h3 class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed font-light reveal-element" style="transition-delay: 200ms;">
+                เราผสมผสานระเบียบวิธีวิจัยแบบดั้งเดิมเข้ากับโมเดลการประเมินวิเคราะห์ผลสมัยใหม่ เพื่อส่งมอบข้อมูลที่ปลอดภัย ทันเหตุการณ์ และใช้ได้จริง
+            </h3>
+            
+            <div class="w-16 h-[2px] bg-gradient-to-r from-cyan-400 to-transparent mx-auto mt-6 reveal-element"></div>
+        </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+    <div class="glass-card rounded-2xl p-8 relative overflow-hidden group reveal-element">
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl group-hover:bg-cyan-500/10 transition-all duration-500"></div>
+        
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6 transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+        </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Market Research (การวิจัยตลาด)</h3>
+                    <p class="text-sm text-brand-textSec font-light mb-6">สำรวจพฤติกรรมและความต้องการผ่านกระบวนการทางวิทยาศาสตร์ที่เป็นระบบและแม่นยำ</p>
+                    <ul class="space-y-3 text-sm text-slate-300 font-light">
+                        <li class="flex items-start gap-2"><span class="text-brand-primary">✧</span> <span><strong>เชิงคุณภาพ (Qualitative):</strong> จัดทำ Focus Groups และการสัมภาษณ์เชิงลึก (In-depth Interview)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-primary">✧</span> <span><strong>เชิงปริมาณ (Quantitative):</strong> การทำแบบสำรวจทั้งรูปแบบ Online และ Onsite</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-primary">✧</span> <span>การแบ่งส่วนตลาด (Market Segmentation) และการรับรู้ต่อแบรนด์ (Brand Perception)</span></li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden group reveal-element" style="transition-delay: 100ms;">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-secondary/5 rounded-full blur-3xl group-hover:bg-brand-secondary/10 transition-all duration-500"></div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-secondary/10 border border-brand-secondary/30 flex items-center justify-center text-brand-secondary mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Business Strategies (การพัฒนาและวางแผนเชิงกลยุทธ์)</h3>
+                    <p class="text-sm text-brand-textSec font-light mb-6">ออกแบบและให้คำปรึกษาแนวทางธุรกิจเพื่อสร้างความแตกต่างและโดดเด่นเหนือคู่แข่ง</p>
+                    <ul class="space-y-3 text-sm text-slate-300 font-light">
+                        <li class="flex items-start gap-2"><span class="text-brand-secondary">✧</span> <span>กลยุทธ์องค์กรและการเติบโต (Corporate & Growth Strategy)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-secondary">✧</span> <span>กลยุทธ์การเข้าสู่ตลาดใหม่ (Market Entry Strategies)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-secondary">✧</span> <span>แผนการเปลี่ยนผ่านสู่ดิจิทัลและนวัตกรรม (Digital Transformation Plans)</span></li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden group reveal-element" style="transition-delay: 200ms;">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-highlight/5 rounded-full blur-3xl group-hover:bg-brand-highlight/10 transition-all duration-500"></div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-highlight/10 border border-brand-highlight/30 flex items-center justify-center text-brand-highlight mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Data Collection (งานภาคสนามและจัดเก็บข้อมูล)</h3>
+                    <p class="text-sm text-brand-textSec font-light mb-6">บริการส่งต่อและจัดเก็บข้อมูลภาคสนามขนาดใหญ่ (Big Data Fieldwork) อย่างถูกต้องแม่นยำ</p>
+                    <ul class="space-y-3 text-sm text-slate-300 font-light">
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✧</span> <span>การคัดกรองรายชื่อผู้สัมภาษณ์และกลุ่มตัวอย่างตามเกณฑ์ที่รัดกุม</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✧</span> <span>การทดสอบตัวอย่างสินค้าในระดับประเทศ (Nationwide Product Testing)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✧</span> <span>การคลีนข้อมูล (Data Cleaning) และการวิเคราะห์สถิติขั้นสูง (High-level Statistics)</span></li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden group reveal-element" style="transition-delay: 300ms;">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-accent/5 rounded-full blur-3xl group-hover:bg-brand-accent/10 transition-all duration-500"></div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Bespoke Auditing (การประเมินพิเศษและถอดความเชิงลึก)</h3>
+                    <p class="text-sm text-brand-textSec font-light mb-6">ตรวจสอบคุณภาพภาพลักษณ์และประเมินประสิทธิภาพหน้าร้านแบบปิดลับเป็นความลับสูงสุด</p>
+                    <ul class="space-y-3 text-sm text-slate-300 font-light">
+                        <li class="flex items-start gap-2"><span class="text-brand-accent">✧</span> <span>ทำระบบจัดวาง Mystery Shopper ในกลุ่มห้างร้านชั้นนำและโชว์รูมรถยนต์</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-accent">✧</span> <span>ตรวจสอบความน่าเชื่อถือและการเปิดใช้งานอุปกรณ์ตรวจวัดต่าง ๆ</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-accent">✧</span> <span>บริการถอดความและแปลไฟล์เสียงบันทึกวิจัยเชิงลึก (ภาษาไทยและภาษาอังกฤษ)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 relative z-10 px-6 max-w-7xl mx-auto">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-xs font-bold text-brand-highlight uppercase tracking-widest mb-3 reveal-element">WORK PROCESS</h2>
+                <p class="text-3xl md:text-4xl font-extrabold text-white reveal-element">กระบวนการทำงานที่แม่นยำและเป็นขั้นตอน</p>
+                <p class="text-base md:text-lg text-brand-textSec max-w-3xl mx-auto mb-10 leading-relaxed font-light reveal-element active" style="transition-delay: 400ms;">
+                เราออกแบบกระบวนการทำงานที่ให้ความสำคัญกับการตรวจสอบซ้ำ การระดมความคิด<br>และความปลอดภัยของข้อมูล</p>
+                <div class="w-16 h-[2px] bg-gradient-to-r from-brand-highlight to-transparent mx-auto mt-5 reveal-element"></div>
+            </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+    
+    <div class="glass-card p-6 rounded-2xl border border-white/5 relative reveal-element">
+        <div class="text-xs font-extrabold text-slate-400 mb-2 tracking-wider">STEP 01</div>
+        <h4 class="text-lg font-bold text-white mb-2">Verify</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">ตรวจสอบและกรองรายชื่อกลุ่มเป้าหมายในระบบอย่างสม่ำเสมอ</p>
+    </div>
+    
+    <div class="glass-card p-6 rounded-2xl border border-white/5 relative reveal-element" style="transition-delay: 100ms;">
+        <div class="text-xs font-extrabold text-sky-300 mb-2 tracking-wider">STEP 02</div>
+        <h4 class="text-lg font-bold text-white mb-2">Check</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">คัดกรองข้อมูลเฉพาะด้านตามเกณฑ์คัดเข้า (Inclusion Criteria) อย่างเคร่งครัด</p>
+    </div>
+    
+    <div class="glass-card p-6 rounded-2xl border border-white/5 relative reveal-element" style="transition-delay: 200ms;">
+        <div class="text-xs font-extrabold text-cyan-300 mb-2 tracking-wider">STEP 03</div>
+        <h4 class="text-lg font-bold text-white mb-2">Implement</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">ดำเนินการวิจัยเชิงคุณภาพ หรือเชิงปริมาณในพื้นที่เป้าหมายจริง</p>
+    </div>
+    
+    <div class="glass-card p-6 rounded-2xl border border-white/5 relative reveal-element" style="transition-delay: 300ms;">
+        <div class="text-xs font-extrabold text-cyan-400 mb-2 tracking-wider">STEP 04</div>
+        <h4 class="text-lg font-bold text-white mb-2">Discussion</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">ระดมความคิดเห็น ประมวลแนวทางที่รัดกุมที่สุดร่วมกันในทีม</p>
+    </div>
+    
+    <div class="glass-card p-6 rounded-2xl border border-cyan-500/30 bg-cyan-500/5 relative reveal-element" style="transition-delay: 400ms;">
+        <div class="text-xs font-extrabold text-cyan-400 mb-2 tracking-wider">STEP 05</div>
+        <h4 class="text-lg font-bold text-white mb-2">Report & Deliver</h4>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">จัดทำรายงานความลับระดับสูงสุด และนำเสนอในรูปแบบที่พร้อมใช้</p>
+    </div>
+
+</div>
+    </section>
+
+<section id="portfolio" class="py-24 relative z-10 px-6 glass-panel border-t border-white/5 bg-slate-950/40">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <h2 class="text-xs font-bold text-brand-highlight uppercase tracking-widest mb-3 reveal-element">TRUSTED BY LEADERS</h2>
+            <p class="text-3xl md:text-4xl font-extrabold text-white reveal-element">กระบวนการทำงานที่แม่นยำและเป็นขั้นตอน</p>
+            <p class="text-base md:text-lg text-brand-textSec max-w-3xl mx-auto mb-10 leading-relaxed font-light reveal-element active" style="transition-delay: 400ms;">
+                เราออกแบบกระบวนการทำงานที่ให้ความสำคัญกับการตรวจสอบซ้ำ การระดมความคิด<br>และความปลอดภัยของข้อมูล
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center gap-2.5 max-w-4xl mx-auto mb-12 reveal-element w-full px-4">
+    
+    <button onclick="filterPortfolio('all', this)" class="filter-btn active w-full lg:w-auto px-4 lg:px-5 py-2.5 rounded-full text-xs font-semibold border transition-all duration-300 bg-white text-black border-white whitespace-nowrap" data-filter="all">
+        ทั้งหมด
+    </button>
+    
+    <button onclick="filterPortfolio('automotive', this)" class="filter-btn w-full lg:w-auto px-4 lg:px-5 py-2.5 rounded-full text-xs font-medium border transition-all duration-300 border-white/10 text-white bg-transparent hover:border-white/30 text-center whitespace-nowrap" data-filter="automotive">
+        ยานยนต์ไฟฟ้า
+    </button>
+    
+    <button onclick="filterPortfolio('financial', this)" class="filter-btn w-full lg:w-auto px-4 lg:px-5 py-2.5 rounded-full text-xs font-medium border transition-all duration-300 border-white/10 text-white bg-transparent hover:border-white/30 text-center whitespace-nowrap" data-filter="financial">
+        ธนาคาร & การเงิน
+    </button>
+    
+    <button onclick="filterPortfolio('government', this)" class="filter-btn w-full lg:w-auto px-4 lg:px-5 py-2.5 rounded-full text-xs font-medium border transition-all duration-300 border-white/10 text-white bg-transparent hover:border-white/30 text-center whitespace-nowrap" data-filter="government">
+        หน่วยงานรัฐ & โครงสร้างพื้นฐาน
+    </button>
+    
+    <button onclick="filterPortfolio('retail', this)" class="filter-btn w-full lg:w-auto px-4 lg:px-5 py-2.5 rounded-full text-xs font-medium border transition-all duration-300 border-white/10 text-white bg-transparent hover:border-white/30 text-center whitespace-nowrap" data-filter="retail">
+        ค้าบันเทิง & อาหาร
+    </button>
+    
+    <button onclick="filterPortfolio('realestate', this)" class="filter-btn w-full lg:w-auto px-4 lg:px-5 py-2.5 rounded-full text-xs font-medium border transition-all duration-300 border-white/10 text-white bg-transparent hover:border-white/30 text-center whitespace-nowrap" data-filter="realestate">
+        อสังหาริมทรัพย์
+    </button>
+
+</div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="automotive">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#00C8FF] block mb-2">Automotive</span>
+                        <h4 class="text-lg font-bold text-white mb-2">BYD - EV Car Leader</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ดำเนินการประเมินผลอย่างเป็นทางการภายนอกร่วมกับระบบ Mystery Shopper เพื่อวิเคราะห์มาตรฐานความพร้อมของพนักงานขาย การต้อนรับ และความรู้เชิงลึกของศูนย์บริการทั่วประเทศ</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="automotive">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#00C8FF] block mb-2">Automotive</span>
+                        <h4 class="text-lg font-bold text-white mb-2">CHERY EV Motors</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">บริหารจัดการทำวิจัยเชิงกลุ่ม (Focus Group Interview) ประเมินความพึงพอใจและเหตุผลการตัดสินใจของผู้บริโภคที่ซื้อรถยนต์ไฟฟ้าในไทยเปรียบเทียบระหว่างแบรนด์ Tesla, BYD และ Chery</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="automotive">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#00C8FF] block mb-2">Automotive</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Mazda Showrooms</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ระบบประเมินประเด็นความสะอาด มารยาท การบริการ และการจัดกิจกรรมการจำหน่ายภาคสนามของพนักงานให้ตรงมาตรฐานเพื่อยกระดับความพึงพอใจของแบรนด์</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="financial">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#1F5EFF] block mb-2">Financial Bank</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Kasikorn Bank (Cross-Border Insights)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">การสัมภาษณ์เชิงลึกกับนักธุรกิจต่างชาติระดับบริหารจากประเทศเกาหลี จีน และญี่ปุ่น เพื่อศึกษาความคาดหวังในระบบแลกเปลี่ยนเงินตราและการทำธุรกรรมโอนเงินข้ามพรมแดน</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="financial">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#1F5EFF] block mb-2">Financial Bank</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Kasikorn Bank (Financial Executives Analysis)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ศึกษาเชิงลึกร่วมกับผู้บริหารการเงินระดับสูงเพื่อค้นหารูปแบบแนวคิดการช่วยเหลือและบริหารความต้องการเงินกู้ การประกันทรัพย์สิน และบริการเสริมรูปแบบอื่น</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="financial">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#1F5EFF] block mb-2">Financial Bank</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Government Savings Bank Mobile App</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">การเก็บรวบรวมแบบสอบถามความพึงพอใจและพฤติกรรมผู้ใช้ เพื่อนำมาประเมินค่าและปรับปรุงโครงสร้าง UX/UI ของระบบธนาคารอิเล็กทรอนิกส์และแอปพลิเคชันมือถือ</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="financial">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#1F5EFF] block mb-2">Financial Bank</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Government Savings Bank (Loans & Interest Rate Study)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">การสัมภาษณ์ระดับพื้นที่ ณ ที่พักอาศัย เพื่อสืบค้นข้อมูลเชิงเศรษฐศาสตร์เกี่ยวกับความต้องการช่วยเหลือทางการเงิน การคืนเงินกู้ และความยืดหยุ่นของดอกเบี้ย</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="financial">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-blue-400 block mb-2">Financial Audit</span>
+                        <h4 class="text-lg font-bold text-white mb-2">TRIS (Thailand) Co., Ltd.</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ประเมินผลความพร้อม ความรู้ ทักษะเชิงประสิทธิภาพของพนักงานเพื่อช่วยปรับทิศทางการพัฒนาบุคคลากรในบริษัทผู้จัดอันดับเครดิตความน่าเชื่อถือชั้นนำ</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="government">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#00FFC6] block mb-2">Government</span>
+                        <h4 class="text-lg font-bold text-white mb-2">กระทรวงคมนาคม (Ministry of Transport)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">สำรวจความคุ้มค่าและทัศนคติของประชากรเชิงลึกต่อบริการถนน 4 ช่องจราจร ครอบคลุมผู้ให้ข้อมูลใน 60 จังหวัดทั่วราชอาณาจักร</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="government">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#00FFC6] block mb-2">Government</span>
+                        <h4 class="text-lg font-bold text-white mb-2">สำนักงานอัยการสูงสุด (Office of the Attorney General)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">จัดทำดัชนีชี้วัดความพึงพอใจของการรับบริการของประชาชนที่เข้ามาติดต่อรับการบริการจากหน่วยงานส่วนภูมิภาคในจังหวัดต่าง ๆ เพื่อประเมินผลคุณภาพงาน</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="government">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-emerald-400 block mb-2">Infrastructure</span>
+                        <h4 class="text-lg font-bold text-white mb-2">การไฟฟ้านครหลวง (Metropolitan Electricity Authority)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">จัดทำการสัมภาษณ์เชิงลึกและการเก็บสถิติเพื่อประเมินความพึงพอใจของกลุ่มลูกค้าท้องถิ่นในเขตปริมณฑลเกี่ยวกับการให้บริการในส่วนงานเดินสายแรงสูงและขยายเขต</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="government">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-emerald-400 block mb-2">Infrastructure</span>
+                        <h4 class="text-lg font-bold text-white mb-2">การทางพิเศษแห่งประเทศไทย (EXAT - EasyPass)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ประเมินและทรานส์ฟอร์มข้อเสนอแนะในการปรับโครงสร้างระบบจ่ายเงินอัตโนมัติ EasyPass จากมุมมองของผู้ถือหุ้น ชุมชนรอบข้าง และกลุ่มผู้สัญจรหลัก</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="government">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#00FFC6] block mb-2">Government</span>
+                        <h4 class="text-lg font-bold text-white mb-2">การเคหะแห่งชาติ (Ban UeaArthon Project)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">โครงการสำรวจพฤติกรรมการตัดสินใจ ขีดความสามารถทางการใช้จ่าย และความคาดหวังในแง่คุณภาพที่อยู่อาศัยสำหรับผู้มีรายได้น้อยทั่วกรุงเทพฯ และภูมิภาค</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="retail">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-fuchsia-400 block mb-2">Retail FMCG</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Tesco Lotus & Betagro Group</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">เก็บแบบสำรวจความพึงพอใจของผู้ใช้บริการต่อการซื้อผลิตภัณฑ์โปรตีนสดและเนื้อสัตว์แช่แข็งของแบรนด์ร่วมกับมาตรฐานห้างสรรพสินค้าชั้นนำเพื่อปรับเปลี่ยนรูปแบบการแสดงสินค้า</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="retail">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-[#7C3AED] block mb-2">Real Estate</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Kerry Express (Thailand)</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">จัดทำแบบสอบถามออนไลน์เพื่อวิเคราะห์ความคิดเห็นของกลุ่มผู้ประกอบการร้านค้าออนไลน์เชิงประเด็นความเร็ว คุณภาพการดูแลกล่อง และประสิทธิภาพการเคลมสินค้า</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="retail">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-brand-accent block mb-2">Consumer Goods</span>
+                        <h4 class="text-lg font-bold text-white mb-2">PTT Public Company Limited</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">สำรวจทัศนคติของผู้ใช้บริการสถานีบริการน้ำมันและผู้บริโภคกลุ่มเป้าหมายสำหรับการเปิดให้บริการสาขาร้านกาแฟชั้นนำเพื่อประเมินศักยภาพเชิงพฤติกรรมการบริโภคทั่วประเทศ</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="realestate">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-fuchsia-400 block mb-2">Real Estate</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Singha Estate PCL</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ระบบตรวจประเมินความสุขและความต้องการเชิงโครงสร้างของพนักงานในอาคารสำนักงานและโครงการพัฒนาอสังหาริมทรัพย์ระดับพรีเมียม (Singha Complex, Sun Towers, Metropolis)</p>
+                    </div>
+                </div>
+                <div class="portfolio-item glass-card p-6 rounded-xl border border-white/5 flex flex-col justify-between text-left" data-category="realestate">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-fuchsia-400 block mb-2">Real Estate</span>
+                        <h4 class="text-lg font-bold text-white mb-2">Origin Property PCL</h4>
+                        <p class="text-xs text-brand-textSec font-light leading-relaxed">ระดมสมองและจัดตั้ง Focus Group กลุ่มผู้ใช้บริการวัยเกษียณเพื่อประเมินความต้องการในการออกแบบโครงสร้างที่อยู่อาศัยสำหรับผู้สูงวัยอย่างมีคุณธรรม</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact" class="py-24 relative z-10 px-6 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-5 gap-12 items-start">
+            
+            <div class="lg:col-span-2 space-y-6 reveal-element">
+                <div>
+                    <h2 class="text-xs font-bold text-white uppercase tracking-[0.2em] mb-2">GET IN TOUCH</h2>
+                    <p class="text-3xl font-black text-white tracking-tight leading-tight">
+                        เริ่มส่องวิสัยทัศน์<br><span class="bg-gradient-to-r from-brand-primary to-brand-highlight bg-clip-text text-white">ความคุ้มค่าไปกับเรา</span>
+                    </p>
+                    <div class="w-16 h-[3px] bg-gradient-to-r from-brand-primary to-transparent mt-4 rounded-full"></div>
+                </div>
+                
+                <p class="text-sm text-white font-light leading-relaxed">
+                    ไม่ว่าคุณจะต้องการทำวิจัยตลาดประเมินความเป็นไปได้เชิงพาณิชย์ ส่งทีมงานตรวจสอบคุณภาพแบบ Mystery Shopper หรือออกแบบกลยุทธ์ก้าวสู่ยุคใหม่ของอุตสาหกรรม ทีมผู้เชี่ยวชาญของ RSP พร้อมตอบคำถามและนำเสนอโครงสร้างโครงการที่ตรงจุด
+                </p>
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-primary/30 hover:bg-white/[0.04] transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-brand-primary/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-brand-textSec uppercase tracking-widest font-semibold mb-0.5">อีเมลฝ่ายประสานงาน</div>
+                            <a href="mailto:researchsurveyplush@gmail.com" class="text-white hover:text-brand-primary font-medium text-sm transition-colors break-all">researchsurveyplush@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-highlight/30 hover:bg-white/[0.04] transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-brand-highlight/10 flex items-center justify-center text-brand-highlight group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-brand-textSec uppercase tracking-widest font-semibold mb-0.5">เบอร์โทรศัพท์ติดต่อสำนักงาน</div>
+                            <span class="text-white font-medium text-sm tracking-wide">02-119-4561 / 065-805-5264</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-secondary/30 hover:bg-white/[0.04] transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-brand-secondary/10 flex items-center justify-center text-brand-secondary group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-brand-textSec uppercase tracking-widest font-semibold mb-0.5">เว็บไซต์ทางการ</div>
+                            <a href="http://www.researchsurveyplush.com" target="_blank" class="text-white hover:text-brand-secondary font-medium text-sm transition-colors">www.researchsurveyplush.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-white/[0.04] to-transparent border border-white/5 flex flex-col items-center text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#06C755]/40 to-transparent"></div>
+                    
+                    <div class="p-2.5 rounded-2xl bg-slate-950/80 border border-white/10 mb-4 relative z-10 shadow-[0_0_25px_rgba(6,199,85,0.05)] group-hover:border-[#06C755]/30 transition-colors duration-300">
+                        <img src="A1.jpg" alt="RSP LINE QR Code" class="w-28 h-28 rounded-xl transition-transform duration-300 group-hover:scale-102">
+                    </div>
+                    
+                    <div class="text-[11px] font-bold text-white mb-1 flex items-center gap-2 tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#06C755] animate-pulse"></span>
+                        LINE OFFICIAL ACCOUNT
+                    </div>
+                    <p class="text-[11px] text-brand-textSec font-light mb-4">แอดไลน์สแกนคิวอาร์โค้ดเพื่อคุยกับทีมงานด่วน</p>
+                    
+                    <a href="https://line.me" target="_blank" class="w-full py-2.5 rounded-xl bg-[#06C755]/10 border border-[#06C755]/30 text-xs font-bold text-[#06C755] hover:bg-[#06C755] hover:text-white transition-all duration-300 text-center tracking-wide">
+                        LINE ID: @rsp888
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 glass-panel rounded-3xl p-8 border border-white/10 relative overflow-hidden reveal-element" style="transition-delay: 200ms;">
+                <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-brand-primary/5 rounded-full blur-3xl"></div>
+                
+                <h3 id="form-heading" class="text-lg font-bold mb-6 text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-highlight"></span>
+                    แบบเสนอขอความปรึกษาการวิจัย
+                </h3>
+
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-brand-textSec mb-2">ชื่อผู้ติดต่อ / หน่วยงาน</label>
+                            <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/20 transition-all duration-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-brand-textSec mb-2">เบอร์โทรศัพท์</label>
+                            <input type="tel" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/20 transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-brand-textSec mb-2">อีเมลติดต่อ</label>
+                            <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/20 transition-all duration-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-brand-textSec mb-2">บริการวิจัยที่สนใจหลัก</label>
+                            <select required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/20 transition-all duration-300 cursor-pointer">
+                                <option value="" disabled selected class="bg-slate-950 text-slate-500">เลือกประเภทบริการวิจัย...</option>
+                                <option value="market-research" class="bg-slate-950 text-white">Market Research (การวิจัยตลาดเชิงปริมาณ/เชิงคุณภาพ)</option>
+                                <option value="business-strategy" class="bg-slate-950 text-white">Business Strategy (การออกแบบกลยุทธ์ธุรกิจใหม่)</option>
+                                <option value="fieldwork" class="bg-slate-950 text-white">Fieldwork Data Collection (งานภาคสนามสำรวจความพึงพอใจ)</option>
+                                <option value="mystery-shopper" class="bg-slate-950 text-white">Mystery Shopper / Bespoke Audit (การตรวจสอบความลับภายนอก)</option>
+                                <option value="other" class="bg-slate-950 text-white">อื่น ๆ / ถอดความ-แปลงข้อมูลเสียง</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-brand-textSec mb-2">ขอบเขตโครงการที่ประสงค์ (ความต้องการเบื้องต้น)</label>
+                        <textarea rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/20 transition-all duration-300" placeholder="ระบุประเภทงานวิจัย จำนวนกลุ่มตัวอย่าง หรือพื้นที่ที่ต้องการจัดเก็บข้อมูล..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-4 text-xs font-bold text-white rounded-xl bg-gradient-to-r from-brand-primary via-brand-highlight to-brand-secondary hover:shadow-[0_0_25px_rgba(0,229,255,0.35)] transition-all duration-300 transform hover:scale-[1.01]">
+                        ส่งข้อมูลเพื่อทำข้อเสนออย่างเป็นทางการ
+                    </button>
+                </form>
+
+                <div id="form-success" class="hidden text-center py-6 min-h-[360px] flex-col items-center justify-center">
+                    <div class="relative mb-6 mx-auto w-20 h-20">
+                        <div class="absolute inset-0 bg-brand-primary/20 rounded-full blur-xl scale-150 animate-pulse"></div>
+                        <div class="relative w-20 h-20 bg-brand-primary/10 border-2 border-brand-primary rounded-full flex items-center justify-center text-brand-primary shadow-[0_0_30px_rgba(0,229,255,0.4)]">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-xl font-black text-white mb-3 tracking-wide">ส่งข้อมูลสำเร็จเรียบร้อยแล้ว</h4>
+                    
+                    <p class="text-sm text-brand-textSec font-light max-w-sm mx-auto leading-relaxed mb-8">
+                        ระบบได้รับข้อมูลความต้องการเบื้องต้นของท่านแล้ว<br>
+                        เจ้าหน้าที่ผู้เชี่ยวชาญจะรีบประสานงานเพื่อติดต่อกลับคุณโดยเร็วที่สุด
+                    </p>
+                    
+                    <button type="button" onclick="window.location.reload()" class="px-8 py-3 text-xs font-bold text-black rounded-xl bg-gradient-to-r from-brand-primary via-brand-highlight to-brand-secondary hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all duration-300 transform hover:scale-[1.02]">
+                        กลับสู่หน้าหลัก
+                    </button>
+                </div>
+
+                <div id="form-notice" class="mt-6 p-4 rounded-xl border border-dashed border-white/10 text-[11px] text-white font-light leading-relaxed bg-white/[0.01]">
+                    <span class="text-brand-highlight font-medium">📌 การนัดหมายสำนักงาน:</span> สำหรับการเดินทางเพื่อเข้ามาส่งเอกสารสำคัญหรือประสานงานโครงการประชุมภาคสนาม ต้องขอระบุและขอรับพิกัดอย่างเป็นทางการผ่านทาง Line หรือจดหมายอีเมลของบริษัทล่วงหน้าเท่านั้น
+                </div>
+
+            </div> 
+        </div> 
+    </section>
+
+    <footer class="py-8 border-t border-white/5 text-center text-xs text-brand-textSec font-light relative z-10 px-6">
+        <p>&copy; 2026 Research Survey Plush Co., Ltd. All Rights Reserved. | มาตรฐานคุ้มครองข้อมูลส่วนบุคคล PDPA & สัญญา NDA 100%</p>
+    </footer>
+
+ <script>
+    // 1. Loader bar screen handler
+    window.addEventListener('DOMContentLoaded', () => {
+        const bar = document.getElementById('loading-bar');
+        const screen = document.getElementById('loading-screen');
+        let width = 0;
+        
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    screen.style.opacity = '0';
+                    setTimeout(() => screen.remove(), 700);
+                    animateCounters();
+                }, 200);
+            } else {
+                width += 5;
+                bar.style.w = `${width}%`;
+                bar.style.width = width + '%';
+            }
+        }, 25);
+    });
+
+    // 2. Custom Glowing Mouse tracking location
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+        cursorGlow.style.opacity = '1';
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => {
+        cursorGlow.style.opacity = '0';
+    });
+
+    // 3. Main Header Navigation background scrolling behavior
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('glass-panel', 'py-4');
+            nav.classList.remove('py-6', 'border-b-white/0');
+            nav.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+        } else {
+            nav.classList.remove('glass-panel', 'py-4');
+            nav.classList.add('py-6');
+            nav.style.borderColor = 'rgba(255, 255, 255, 0)';
+        }
+    });
+
+    // 4. Mobile Menu responsive display handler
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        if (mobileMenu.classList.contains('hidden')) {
+            menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+        } else {
+            menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+        }
+    });
+
+    // 5. Numerical Stat counter animation logic
+    const animateCounters = () => {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const isFloat = target % 1 !== 0;
+            let current = 0;
+            const increment = target / 40;
+            
+            const updateCount = () => {
+                current += increment;
+                if (current < target) {
+                    counter.innerText = isFloat ? current.toFixed(1) : Math.ceil(current);
+                    setTimeout(updateCount, 25);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCount();
+        });
+    };
+
+    // 6. Intersection Observer for Scroll Animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observe(el));
+
+    // 7. Contact form handler
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        const form = document.getElementById('contact-form');
+        const successMsg = document.getElementById('form-success');
+        
+        form.style.opacity = '0.4';
+        form.querySelectorAll('input, select, textarea, button').forEach(el => el.disabled = true);
+        
+        setTimeout(() => {
+            form.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+        }, 1200);
+    }
+
+    // 8. Navigation Active State Scroll handler
+    document.addEventListener("DOMContentLoaded", () => {
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        function changeActiveNav() {
+            let scrollY = window.pageYOffset;
+
+            sections.forEach((current) => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 150;
+                const sectionId = current.getAttribute("id");
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLinks.forEach((link) => {
+                        if (link.getAttribute("href") === `#${sectionId}`) {
+                            link.classList.add("border-white/40", "bg-white/5", "text-white", "backdrop-blur-sm");
+                            link.classList.remove("border-transparent", "text-white/90");
+                        } else {
+                            link.classList.remove("border-white/40", "bg-white/5", "text-white", "backdrop-blur-sm");
+                            link.classList.add("border-transparent", "text-white/90");
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener("scroll", changeActiveNav);
+        changeActiveNav();
+    });
+
+    // 9. Portfolio Filter Function (แก้ไขสไตล์กรอบตามบรีฟแล้ว)
+    function filterPortfolio(category, buttonElement) {
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('bg-white', 'text-black', 'border-white', 'font-semibold');
+            btn.classList.add('bg-transparent', 'text-white', 'border-white', 'font-medium');
+        });
+        
+        buttonElement.classList.remove('bg-transparent', 'text-white', 'border-white', 'font-medium');
+        buttonElement.classList.add('bg-white', 'text-black', 'border-white', 'font-semibold');
+
+        const items = document.querySelectorAll('.portfolio-item');
+        items.forEach(item => {
+            if (category === 'all') {
+                item.style.display = 'flex';
+            } else {
+                if (item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            }
+        });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('menu-btn');
+    const menuIcon = document.getElementById('menu-icon'); // ดึงไอคอนเส้น SVG
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuBackdrop = document.getElementById('menu-backdrop');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    // โค้ดเส้น SVG Path สำหรับสลับหน้าตาไอคอน
+    const hamburgerPath = "M4 6h16M4 12h16M4 18h16";
+    const closePath = "M6 18L18 6M6 6l12 12";
+
+    function openMenu() {
+        // เช็กชัวร์ว่ามี Element อยู่จริงบนหน้าเว็บก่อนเรียกใช้ classList
+        if (mobileMenu && menuBackdrop) {
+            mobileMenu.classList.remove('pointer-events-none', 'translate-x-full');
+            menuBackdrop.classList.remove('pointer-events-none', 'opacity-0');
+            menuBackdrop.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden';
+            
+            // สลับไอคอนเป็น กากบาท (✕) ถ้ามีไอคอนอยู่จริง
+            if (menuIcon) menuIcon.setAttribute('d', closePath);
+        }
+    }
+
+    function closeMenu() {
+        if (mobileMenu && menuBackdrop) {
+            mobileMenu.classList.add('translate-x-full');
+            menuBackdrop.classList.remove('opacity-100');
+            menuBackdrop.classList.add('opacity-0');
+            
+            // สลับไอคอนกลับเป็น แฮมเบอร์เกอร์ (☰)
+            if (menuIcon) menuIcon.setAttribute('d', hamburgerPath);
+
+            setTimeout(() => {
+                mobileMenu.classList.add('pointer-events-none');
+                menuBackdrop.classList.add('pointer-events-none');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    }
+
+    // ป้องกัน Error ด้วยการตรวจสอบ Object ก่อนผูก Event Click
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            // เช็กสถานะเลเยอร์เมนูว่าเปิดอยู่หรือไม่ เพื่อสลับเปิด/ปิดผ่านปุ่มเดียวได้เลย
+            if (mobileMenu && mobileMenu.classList.contains('translate-x-full')) {
+                openMenu();
+            } else {
+                closeMenu();
+            }
+        });
+    }
+
+    // ผูกคำสั่งปิดเมนูที่ปุ่มปิดด้านในเลเยอร์ (ถ้ามี) และฉากหลังโปร่งแสง
+    const menuCloseBtn = document.getElementById('menu-close-btn');
+    if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenu);
+    if (menuBackdrop) menuBackdrop.addEventListener('click', closeMenu);
+
+    // คลิกที่ลิงก์เมนูย่อยแล้วให้ปิดเมนูอัตโนมัติ
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+});
+</script>
+</body>
+</html>
+
